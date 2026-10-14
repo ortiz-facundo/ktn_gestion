@@ -36,6 +36,7 @@ RUN a2ensite ketten-gestion
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
 COPY docker/php/apcu.ini    /usr/local/etc/php/conf.d/apcu.ini
 COPY docker/php/timezone.ini /usr/local/etc/php/conf.d/zz-timezone.ini
+COPY docker/php/uploads.ini /usr/local/etc/php/conf.d/zz-uploads.ini
 
 RUN set -eux; \
     mkdir -p /var/www/html/var /var/www/html/public; \
