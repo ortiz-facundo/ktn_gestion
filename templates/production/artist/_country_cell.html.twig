@@ -1,0 +1,2 @@
+{# @var state ?string  ISO 3166-1 alpha-2 code #}
+{% if state %}<span>{{ state|country_flag }} <span class="font-mono text-xs text-stone-600">{{ state }}</span></span>{% else %}<span class="text-stone-400">—</span>{% endif %}

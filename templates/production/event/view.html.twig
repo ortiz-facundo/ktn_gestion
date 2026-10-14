@@ -1,0 +1,42 @@
+{% extends 'backoffice/base.html.twig' %}
+{% import 'production/_macros.html.twig' as p %}
+
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_body %}
+    {% include 'shared/crud/_breadcrumbs.html.twig' with {trail: trail} %}
+    {% include 'production/_view_header.html.twig' with {
+        back_path: back_path,
+        back_label: 'app.production.view.back_to_events'|trans,
+        edit_path: edit_path,
+        entity: entity,
+        can_edit: not entity.closed
+    } only %}
+
+    <div class="grid max-w-5xl gap-6">
+        <section class="rounded-lg border border-stone-200 bg-white p-6 shadow-sm">
+            <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <h1 class="font-serif text-3xl tracking-wide text-stone-900">{{ entity.name }}</h1>
+                    <p class="mt-1 font-mono text-xs text-stone-500">{{ entity.slug }}</p>
+                </div>
+                {% include 'production/event/_state_pill.html.twig' with {state: entity.state} only %}
+            </div>
+
+            <dl class="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-3">
+                {{ p.field('app.production.form.event.starts_at'|trans, entity.startsAt ? entity.startsAt|date('d/m/Y H:i') : null) }}
+                {{ p.field('app.production.form.event.ends_at'|trans, entity.endsAt ? entity.endsAt|date('d/m/Y H:i') : null) }}
+                {{ p.field('app.production.form.event.capacity'|trans, entity.capacity) }}
+            </dl>
+            {% if entity.concept %}
+                <dl class="mt-5">{{ p.field('app.production.form.event.concept'|trans, entity.concept, true) }}</dl>
+            {% endif %}
+
+            {% include 'production/event/_transitions.html.twig' with {event: entity} only %}
+        </section>
+
+        {% include 'production/event/_assets.html.twig' with {event: entity} only %}
+    </div>
+
+    {% include 'shared/_confirm_modal.html.twig' %}
+{% endblock %}

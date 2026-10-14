@@ -1,0 +1,80 @@
+{#
+    Flyer grid: one row per asset kind (Trust, Official), one column per
+    format (Square 1:1, Post 4:5, Story 9:16). Each slot shows its file
+    with Replace/Remove, or an upload control. Picking a file submits the
+    slot's form right away.
+
+    Contract:
+      @var event  App\Entity\Production\Event
+#}
+{% set kinds = constant('App\\Entity\\Production\\EventAsset::KINDS') %}
+{% set formats = {
+    EVENT_ASSET_FORMAT_SQUARE: 'aspect-square',
+    EVENT_ASSET_FORMAT_POST:   'aspect-[4/5]',
+    EVENT_ASSET_FORMAT_STORY:  'aspect-[9/16]',
+} %}
+<section class="rounded-lg border border-stone-200 bg-white p-6 shadow-sm">
+    <h2 class="font-serif text-xl text-stone-900">{{ 'app.production.asset.title'|trans }}</h2>
+    <p class="mt-1 text-sm text-stone-500">{{ 'app.production.asset.subtitle'|trans }}</p>
+
+    {% for kind in kinds %}
+        <div class="mt-6">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                {{ ('app.production.asset.kind.' ~ kind)|trans }}
+                {% if event.hasCompleteAssetKind(kind) %}
+                    <span class="ml-1 normal-case tracking-normal text-emerald-700">· {{ 'app.production.asset.complete'|trans }}</span>
+                {% endif %}
+            </h3>
+            <div class="mt-3 grid max-w-md grid-cols-3 items-end gap-4">
+                {% for format, ratio in formats %}
+                    {% set asset = event.findAsset(kind, format) %}
+                    <div>
+                        <div class="{{ ratio }} relative w-full overflow-hidden rounded-md border {{ asset ? 'border-stone-200 bg-stone-900' : 'border-dashed border-stone-300 bg-stone-50' }}">
+                            {% if asset %}
+                                <a href="{{ vich_uploader_asset(asset, 'file') }}" target="_blank" rel="noopener">
+                                    <img src="{{ vich_uploader_asset(asset, 'file') }}" alt="{{ ('app.production.asset.kind.' ~ kind)|trans }} — {{ ('app.production.asset.format.' ~ format)|trans }}"
+                                         class="h-full w-full object-contain">
+                                </a>
+                            {% elseif not event.closed %}
+                                <form method="post" enctype="multipart/form-data"
+                                      action="{{ path('production_event_asset_upload', {id: event.id, kind: kind, format: format}) }}"
+                                      class="absolute inset-0">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('event_asset_upload' ~ event.id) }}">
+                                    <label class="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 text-stone-400 hover:bg-stone-100 hover:text-amber-700">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                        </svg>
+                                        <span class="text-xs font-medium">{{ 'app.production.asset.upload'|trans }}</span>
+                                        <input type="file" name="file" accept="image/png,image/jpeg,image/webp" class="sr-only" onchange="this.form.submit()">
+                                    </label>
+                                </form>
+                            {% endif %}
+                        </div>
+                        <div class="mt-2 space-y-1">
+                            <span class="block text-xs text-stone-600">{{ ('app.production.asset.format.' ~ format)|trans }}</span>
+                            {% if asset and not event.closed %}
+                                <div class="flex items-center gap-3">
+                                    <form method="post" enctype="multipart/form-data"
+                                          action="{{ path('production_event_asset_upload', {id: event.id, kind: kind, format: format}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('event_asset_upload' ~ event.id) }}">
+                                        <label class="cursor-pointer text-xs font-medium text-amber-700 hover:underline">
+                                            {{ 'app.production.asset.replace'|trans }}
+                                            <input type="file" name="file" accept="image/png,image/jpeg,image/webp" class="sr-only" onchange="this.form.submit()">
+                                        </label>
+                                    </form>
+                                    <form id="event-asset-delete-{{ asset.id }}" method="post" action="{{ path('production_event_asset_delete', {id: asset.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('event_asset_delete' ~ asset.id) }}">
+                                        <button type="submit" class="text-xs font-medium text-rose-700 hover:underline"
+                                                data-confirm-form="event-asset-delete-{{ asset.id }}"
+                                                data-confirm-title="{{ 'app.production.asset.remove_confirm_title'|trans }}"
+                                                data-confirm-message="{{ 'app.production.asset.remove_confirm'|trans }}">{{ 'app.production.asset.remove'|trans }}</button>
+                                    </form>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</section>

@@ -1,0 +1,23 @@
+{% extends 'backoffice/base.html.twig' %}
+{% import 'production/_macros.html.twig' as p %}
+
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_body %}
+    {% include 'shared/crud/_breadcrumbs.html.twig' with {trail: trail} %}
+    {% include 'production/_view_header.html.twig' with {back_path: back_path, back_label: 'app.production.view.back_to_suppliers'|trans, edit_path: edit_path, entity: entity} only %}
+
+    <div class="max-w-2xl rounded-lg border border-stone-200 bg-white p-6 shadow-sm">
+        <h1 class="mb-6 font-serif text-2xl text-stone-900">{{ entity.name }}</h1>
+        <dl class="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+            <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-stone-500">{{ 'app.production.form.supplier.category'|trans }}</dt>
+                <dd class="mt-1">{% include 'production/supplier/_category_cell.html.twig' with {state: entity.category} only %}</dd>
+            </div>
+            {{ p.field('app.production.form.supplier.contact_name'|trans, entity.contactName) }}
+            {{ p.field('app.production.form.supplier.phone'|trans, format_phone_intl(entity.phone)) }}
+            {{ p.field('app.production.form.supplier.email'|trans, entity.email) }}
+            {{ p.field('app.production.form.supplier.notes'|trans, entity.notes, true) }}
+        </dl>
+    </div>
+{% endblock %}

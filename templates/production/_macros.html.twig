@@ -1,0 +1,12 @@
+{#
+    Shared building blocks for Production view pages.
+
+      field(label, value, wide = false, mono = false)
+          one <dt>/<dd> pair of the details grid; empty values render "—".
+#}
+{% macro field(label, value, wide = false, mono = false) %}
+    <div class="{{ wide ? 'sm:col-span-2' : '' }}">
+        <dt class="text-xs font-semibold uppercase tracking-wider text-stone-500">{{ label }}</dt>
+        <dd class="mt-1 text-sm text-stone-900 {{ mono ? 'font-mono text-xs' : '' }} whitespace-pre-line">{{ value is same as(null) or value is same as('') ? '—' : value }}</dd>
+    </div>
+{% endmacro %}

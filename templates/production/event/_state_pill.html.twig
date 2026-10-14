@@ -1,0 +1,18 @@
+{#
+    Event lifecycle pill. Labels live under `app.production.event.state.<STATE>`.
+
+    Contract:
+      @var state string  one of Event::EVENT_STATE_*
+#}
+{% set styles = {
+    EVENT_STATE_DRAFT:     ['bg-stone-100 text-stone-700', 'bg-stone-400'],
+    EVENT_STATE_PLAN:      ['bg-sky-50 text-sky-700', 'bg-sky-500'],
+    EVENT_STATE_PROMOTION: ['bg-amber-50 text-amber-800', 'bg-amber-500'],
+    EVENT_STATE_FINALIZED: ['bg-emerald-50 text-emerald-700', 'bg-emerald-500'],
+    EVENT_STATE_CANCELLED: ['bg-rose-50 text-rose-700', 'bg-rose-500'],
+} %}
+{% set style = styles[state] ?? ['bg-stone-100 text-stone-700', 'bg-stone-400'] %}
+<span class="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium {{ style[0] }}">
+    <span aria-hidden="true" class="h-2 w-2 shrink-0 rounded-full {{ style[1] }}"></span>
+    {{ ('app.production.event.state.' ~ state)|trans }}
+</span>

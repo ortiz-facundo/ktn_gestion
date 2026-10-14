@@ -1,0 +1,2 @@
+{# @var state ?string  Instagram handle without "@" #}
+{% if state %}<a href="https://instagram.com/{{ state }}" target="_blank" rel="noopener noreferrer" class="text-amber-700 hover:underline">@{{ state }}</a>{% else %}<span class="text-stone-400">—</span>{% endif %}

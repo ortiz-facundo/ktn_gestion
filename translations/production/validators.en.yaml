@@ -1,0 +1,9 @@
+# Production module — constraint messages (validators domain), English.
+app:
+    production:
+        validators:
+            ends_after_start: 'The event must end after it starts.'
+            instagram: 'Enter a valid Instagram handle (letters, numbers, dots and underscores).'
+            country: 'Use a two-letter ISO country code, e.g. AR.'
+            logo_type: 'The logo must be a PNG, WEBP or SVG file.'
+            flyer_type: 'Flyers must be PNG, JPEG or WEBP images.'

@@ -86,6 +86,21 @@ permission:
     PERMISSION_IMPERSONATE_USERS:
         label: 'Impersonate users'
         description: 'Log in as another user for support purposes. Audit-logged; cannot be used admin-to-admin.'
+    PERMISSION_MANAGE_EVENTS:
+        label: 'Manage events'
+        description: 'Create and edit event editions, upload their flyers, and move them through the lifecycle (plan, promotion, finalized, cancelled).'
+    PERMISSION_MANAGE_ARTISTS:
+        label: 'Manage artists'
+        description: 'Create, edit, and delete artists (DJs) in the production directory.'
+    PERMISSION_MANAGE_VENUES:
+        label: 'Manage venues'
+        description: 'Create, edit, and delete venues, including their private addresses.'
+    PERMISSION_MANAGE_STAFF_MEMBERS:
+        label: 'Manage staff'
+        description: 'Create, edit, and delete event staff members (door, floor, AtR, security…).'
+    PERMISSION_MANAGE_SUPPLIERS:
+        label: 'Manage suppliers'
+        description: 'Create, edit, and delete suppliers (sound, lights, security, consumables…).'
 
 # ── Permission module groups (used by the catalog page and the role
 # form's grouped permission picker). Add a key here whenever you add a
@@ -97,5 +112,7 @@ permission_group:
         label: 'Administration'
     backoffice:
         label: 'Backoffice'
+    production:
+        label: 'Production'
     other:
         label: 'Other'

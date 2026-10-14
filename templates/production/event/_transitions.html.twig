@@ -1,0 +1,41 @@
+{#
+    Lifecycle buttons for the event view. Only the steps valid from the
+    current state are rendered; the service re-checks state and guards
+    (e.g. Promotion needs the Trust flyer in every format).
+
+    Contract:
+      @var event  App\Entity\Production\Event
+#}
+{% set steps = {
+    EVENT_STATE_DRAFT:     ['plan', 'cancel'],
+    EVENT_STATE_PLAN:      ['promote', 'cancel'],
+    EVENT_STATE_PROMOTION: ['finalize', 'cancel'],
+} %}
+{% set available = steps[event.state] ?? [] %}
+{% if available is not empty %}
+    <div class="mt-6 flex flex-wrap items-center gap-2 border-t border-stone-200 pt-5">
+        {% for action in available %}
+            {% set form_id = 'event-' ~ action ~ '-' ~ event.id %}
+            <form id="{{ form_id }}" method="post" action="{{ path('production_event_transition', {id: event.id, action: action}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('event_' ~ action ~ event.id) }}">
+                {% if action == 'cancel' %}
+                    <button type="submit"
+                            data-confirm-form="{{ form_id }}"
+                            data-confirm-title="{{ 'app.production.event.transition.cancel_confirm_title'|trans }}"
+                            data-confirm-message="{{ 'app.production.event.transition.cancel_confirm'|trans({'%name%': event.name}) }}"
+                            class="rounded-md px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50">
+                        {{ 'app.production.event.transition.cancel'|trans }}
+                    </button>
+                {% else %}
+                    <button type="submit"
+                            class="rounded-md bg-amber-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2">
+                        {{ ('app.production.event.transition.' ~ action)|trans }}
+                    </button>
+                {% endif %}
+            </form>
+        {% endfor %}
+        {% if event.state == 'EVENT_STATE_PLAN' %}
+            <p class="text-xs text-stone-500">{{ 'app.production.event.transition.promote_hint'|trans }}</p>
+        {% endif %}
+    </div>
+{% endif %}

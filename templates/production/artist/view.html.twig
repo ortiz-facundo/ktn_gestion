@@ -1,0 +1,34 @@
+{% extends 'backoffice/base.html.twig' %}
+{% import 'production/_macros.html.twig' as p %}
+
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_body %}
+    {% include 'shared/crud/_breadcrumbs.html.twig' with {trail: trail} %}
+    {% include 'production/_view_header.html.twig' with {back_path: back_path, back_label: 'app.production.view.back_to_artists'|trans, edit_path: edit_path, entity: entity} only %}
+
+    <div class="max-w-2xl rounded-lg border border-stone-200 bg-white p-6 shadow-sm">
+        <div class="mb-6 flex items-center gap-4">
+            {% if entity.logoFilename %}
+                <img src="{{ vich_uploader_asset(entity, 'logoFile') }}" alt="{{ entity.aka }}"
+                     class="h-16 w-16 rounded-md border border-stone-200 bg-stone-900 object-contain p-1">
+            {% endif %}
+            <h1 class="font-serif text-2xl tracking-wide text-stone-900">{{ entity.aka }}</h1>
+        </div>
+
+        <dl class="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+            {{ p.field('app.production.form.artist.real_name'|trans, entity.realName) }}
+            <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-stone-500">{{ 'app.production.form.artist.instagram'|trans }}</dt>
+                <dd class="mt-1 text-sm">{% include 'production/artist/_instagram_cell.html.twig' with {state: entity.instagram} only %}</dd>
+            </div>
+            <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-stone-500">{{ 'app.production.form.artist.country'|trans }}</dt>
+                <dd class="mt-1 text-sm">{% include 'production/artist/_country_cell.html.twig' with {state: entity.country} only %}</dd>
+            </div>
+            {{ p.field('app.production.form.artist.email'|trans, entity.email) }}
+            {{ p.field('app.production.form.artist.phone'|trans, entity.phone) }}
+            {{ p.field('app.production.form.artist.notes'|trans, entity.notes, true) }}
+        </dl>
+    </div>
+{% endblock %}

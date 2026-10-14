@@ -1,0 +1,163 @@
+# Production module — Español (tuteo). Véase `messages.en.yaml`.
+
+app:
+    production:
+        entity:
+            event:
+                label: 'Evento'
+                label_plural: 'Eventos'
+            artist:
+                label: 'Artista'
+                label_plural: 'Artistas'
+            venue:
+                label: 'Venue'
+                label_plural: 'Venues'
+            staff_member:
+                label: 'Miembro del staff'
+                label_plural: 'Staff'
+            supplier:
+                label: 'Proveedor'
+                label_plural: 'Proveedores'
+        columns:
+            event:
+                name: 'Edición'
+                starts_at: 'Inicio'
+                state: 'Estado'
+                capacity: 'Capacidad'
+            artist:
+                aka: 'AKA'
+                real_name: 'Nombre real'
+                instagram: 'Instagram'
+                country: 'País'
+            venue:
+                name: 'Nombre'
+                public_area: 'Zona pública'
+                capacity: 'Capacidad'
+            staff_member:
+                name: 'Nombre'
+                role: 'Rol'
+                bilingual: 'Bilingüe'
+            supplier:
+                name: 'Nombre'
+                category: 'Categoría'
+                contact_name: 'Contacto'
+        form:
+            none: '—'
+            event:
+                name: 'Nombre de la edición'
+                name_help: 'Se guarda en mayúsculas, p. ej. SINGULARITY.'
+                concept: 'Concepto'
+                starts_at: 'Empieza'
+                ends_at: 'Termina'
+                capacity: 'Capacidad'
+                capacity_help: 'El tope de entradas de Ketten para esta noche, normalmente menor que la capacidad del venue.'
+            artist:
+                aka: 'AKA (nombre artístico)'
+                aka_help: 'Se muestra en mayúsculas en los lineups.'
+                real_name: 'Nombre real'
+                instagram: 'Instagram'
+                instagram_help: 'Usuario sin la @.'
+                country: 'País'
+                country_help: 'Código ISO de dos letras, p. ej. AR, GR, DE.'
+                email: 'Email'
+                phone: 'Teléfono'
+                logo: 'Logo'
+                logo_help: 'PNG, WEBP o SVG con fondo transparente, hasta 5 MB.'
+                logo_delete: 'Quitar logo'
+                notes: 'Notas'
+            venue:
+                name: 'Nombre'
+                public_area: 'Zona pública'
+                public_area_help: 'Lo que muestra la promoción en una secret location, p. ej. Microcentro.'
+                address: 'Dirección'
+                address_help: 'Interna. Solo se revela a quienes tienen entrada.'
+                capacity: 'Capacidad'
+                contact_name: 'Nombre de contacto'
+                phone: 'Teléfono'
+                email: 'Email'
+                notes: 'Notas'
+            staff_member:
+                name: 'Nombre'
+                role: 'Rol'
+                bilingual: 'Bilingüe (ES / EN)'
+                phone: 'Teléfono'
+                email: 'Email'
+                notes: 'Notas'
+            supplier:
+                name: 'Nombre'
+                category: 'Categoría'
+                contact_name: 'Nombre de contacto'
+                phone: 'Teléfono'
+                email: 'Email'
+                notes: 'Notas'
+        view:
+            back_to_events: 'Volver a eventos'
+            back_to_artists: 'Volver a artistas'
+            back_to_venues: 'Volver a venues'
+            back_to_staff: 'Volver al staff'
+            back_to_suppliers: 'Volver a proveedores'
+        event:
+            state:
+                EVENT_STATE_DRAFT: 'Borrador'
+                EVENT_STATE_PLAN: 'Planificación'
+                EVENT_STATE_PROMOTION: 'Promoción'
+                EVENT_STATE_FINALIZED: 'Finalizado'
+                EVENT_STATE_CANCELLED: 'Cancelado'
+            transition:
+                plan: 'Empezar planificación'
+                promote: 'Empezar promoción'
+                finalize: 'Finalizar'
+                cancel: 'Cancelar evento'
+                cancel_confirm_title: 'Cancelar evento'
+                cancel_confirm: '¿Cancelar %name%? Un evento cancelado no se puede editar ni reabrir.'
+                promote_hint: 'Para promocionar necesitas el Trust flyer en los tres formatos.'
+            flash:
+                plan: '%name% está en planificación.'
+                promote: '%name% está en promoción.'
+                finalize: '%name% quedó finalizado.'
+                cancel: '%name% quedó cancelado.'
+            error:
+                trust_flyer_missing: 'Sube el Trust flyer en Square, Post y Story antes de empezar la promoción.'
+                not_ended: 'Solo puedes finalizar el evento después de que termine.'
+                invalid_transition: 'Ese paso no está disponible desde el estado actual del evento.'
+                delete_not_draft: 'Solo se pueden eliminar eventos en borrador. Cancela el evento en su lugar.'
+                closed: 'Este evento está cerrado (finalizado o cancelado) y ya no se puede modificar.'
+        asset:
+            title: 'Flyers'
+            subtitle: 'Un archivo por formato. Al elegir un archivo se sube en el momento.'
+            complete: 'completo'
+            upload: 'Subir'
+            replace: 'Reemplazar'
+            remove: 'Quitar'
+            remove_confirm_title: 'Quitar flyer'
+            remove_confirm: '¿Quitar este archivo? No se puede deshacer.'
+            kind:
+                EVENT_ASSET_KIND_TRUST: 'Trust flyer'
+                EVENT_ASSET_KIND_OFFICIAL: 'Flyer oficial'
+            format:
+                EVENT_ASSET_FORMAT_SQUARE: 'Square 1:1'
+                EVENT_ASSET_FORMAT_POST: 'Post 4:5'
+                EVENT_ASSET_FORMAT_STORY: 'Story 9:16'
+            flash:
+                uploaded: 'Flyer subido.'
+                removed: 'Flyer quitado.'
+            error:
+                no_file: 'Elige un archivo para subir.'
+        staff_member:
+            role:
+                STAFF_ROLE_DOOR: 'Puerta'
+                STAFF_ROLE_FLOOR: 'Pista'
+                STAFF_ROLE_ATR: 'AtR (Atención al Raver)'
+                STAFF_ROLE_SECURITY: 'Seguridad'
+                STAFF_ROLE_BAR: 'Barra'
+                STAFF_ROLE_PHOTO: 'Fotografía'
+                STAFF_ROLE_VIDEO: 'Video'
+                STAFF_ROLE_OTHER: 'Otro'
+        supplier:
+            category:
+                SUPPLIER_CATEGORY_SOUND: 'Sonido'
+                SUPPLIER_CATEGORY_LIGHTS: 'Luces'
+                SUPPLIER_CATEGORY_SECURITY: 'Seguridad'
+                SUPPLIER_CATEGORY_ATR_CONSUMABLES: 'Insumos AtR'
+                SUPPLIER_CATEGORY_FOOD: 'Frutas y caramelos'
+                SUPPLIER_CATEGORY_OTHER: 'Otro'

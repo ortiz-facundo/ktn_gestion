@@ -20,6 +20,12 @@ app:
             roles: 'Roles'
             permissions: 'Permissions'
             administration: 'Administration'
+            production: 'Production'
+            events: 'Events'
+            artists: 'Artists'
+            venues: 'Venues'
+            staff: 'Staff'
+            suppliers: 'Suppliers'
             close_menu: 'Close menu'
             open_menu: 'Open menu'
         dashboard:

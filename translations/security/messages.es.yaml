@@ -70,6 +70,21 @@ permission:
     PERMISSION_IMPERSONATE_USERS:
         label: 'Suplantar usuarios'
         description: 'Iniciar sesión como otro usuario para soporte. Queda registrado en auditoría; no se permite entre administradores.'
+    PERMISSION_MANAGE_EVENTS:
+        label: 'Administrar eventos'
+        description: 'Crear y editar ediciones, subir sus flyers y moverlas por su ciclo de vida (planificación, promoción, finalizada, cancelada).'
+    PERMISSION_MANAGE_ARTISTS:
+        label: 'Administrar artistas'
+        description: 'Crear, editar y eliminar artistas (DJs) del directorio de producción.'
+    PERMISSION_MANAGE_VENUES:
+        label: 'Administrar venues'
+        description: 'Crear, editar y eliminar venues, incluidas sus direcciones privadas.'
+    PERMISSION_MANAGE_STAFF_MEMBERS:
+        label: 'Administrar staff'
+        description: 'Crear, editar y eliminar miembros del staff de eventos (puerta, pista, AtR, seguridad…).'
+    PERMISSION_MANAGE_SUPPLIERS:
+        label: 'Administrar proveedores'
+        description: 'Crear, editar y eliminar proveedores (sonido, luces, seguridad, insumos…).'
 
 # ── Módulos del catálogo de permisos (usados por la página del
 # catálogo y por el selector agrupado de permisos en el formulario de
@@ -82,5 +97,7 @@ permission_group:
         label: 'Gestión de usuarios y roles'
     backoffice:
         label: 'Panel'
+    production:
+        label: 'Producción'
     other:
         label: 'Otros'

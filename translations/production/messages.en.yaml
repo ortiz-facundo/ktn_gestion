@@ -1,0 +1,172 @@
+# Production module — English (source of truth).
+#
+# Areas:
+#   entity.*   singular/plural labels used by AbstractCrudController
+#   columns.*  list column headers, per entity
+#   form.*     form labels and help, per entity
+#   view.*     view-page back links
+#   event.*    lifecycle states, transition buttons, flashes, errors
+#   asset.*    flyer slots on the event view
+#   staff_member.role.*, supplier.category.*  choice labels
+
+app:
+    production:
+        entity:
+            event:
+                label: 'Event'
+                label_plural: 'Events'
+            artist:
+                label: 'Artist'
+                label_plural: 'Artists'
+            venue:
+                label: 'Venue'
+                label_plural: 'Venues'
+            staff_member:
+                label: 'Staff member'
+                label_plural: 'Staff'
+            supplier:
+                label: 'Supplier'
+                label_plural: 'Suppliers'
+        columns:
+            event:
+                name: 'Edition'
+                starts_at: 'Starts'
+                state: 'State'
+                capacity: 'Capacity'
+            artist:
+                aka: 'AKA'
+                real_name: 'Real name'
+                instagram: 'Instagram'
+                country: 'Country'
+            venue:
+                name: 'Name'
+                public_area: 'Public area'
+                capacity: 'Capacity'
+            staff_member:
+                name: 'Name'
+                role: 'Role'
+                bilingual: 'Bilingual'
+            supplier:
+                name: 'Name'
+                category: 'Category'
+                contact_name: 'Contact'
+        form:
+            none: '—'
+            event:
+                name: 'Edition name'
+                name_help: 'Stored in uppercase, e.g. SINGULARITY.'
+                concept: 'Concept'
+                starts_at: 'Starts at'
+                ends_at: 'Ends at'
+                capacity: 'Capacity'
+                capacity_help: 'Ketten''s own ticket cap for this night, usually below the venue''s capacity.'
+            artist:
+                aka: 'AKA (stage name)'
+                aka_help: 'Shown in uppercase in lineups.'
+                real_name: 'Real name'
+                instagram: 'Instagram'
+                instagram_help: 'Handle without the @.'
+                country: 'Country'
+                country_help: 'Two-letter ISO code, e.g. AR, GR, DE.'
+                email: 'Email'
+                phone: 'Phone'
+                logo: 'Logo'
+                logo_help: 'PNG, WEBP or SVG with transparent background, up to 5 MB.'
+                logo_delete: 'Remove logo'
+                notes: 'Notes'
+            venue:
+                name: 'Name'
+                public_area: 'Public area'
+                public_area_help: 'What promotion shows for a secret location, e.g. Microcentro.'
+                address: 'Address'
+                address_help: 'Internal. Only revealed to ticket holders.'
+                capacity: 'Capacity'
+                contact_name: 'Contact name'
+                phone: 'Phone'
+                email: 'Email'
+                notes: 'Notes'
+            staff_member:
+                name: 'Name'
+                role: 'Role'
+                bilingual: 'Bilingual (ES / EN)'
+                phone: 'Phone'
+                email: 'Email'
+                notes: 'Notes'
+            supplier:
+                name: 'Name'
+                category: 'Category'
+                contact_name: 'Contact name'
+                phone: 'Phone'
+                email: 'Email'
+                notes: 'Notes'
+        view:
+            back_to_events: 'Back to events'
+            back_to_artists: 'Back to artists'
+            back_to_venues: 'Back to venues'
+            back_to_staff: 'Back to staff'
+            back_to_suppliers: 'Back to suppliers'
+        event:
+            state:
+                EVENT_STATE_DRAFT: 'Draft'
+                EVENT_STATE_PLAN: 'Plan'
+                EVENT_STATE_PROMOTION: 'Promotion'
+                EVENT_STATE_FINALIZED: 'Finalized'
+                EVENT_STATE_CANCELLED: 'Cancelled'
+            transition:
+                plan: 'Start planning'
+                promote: 'Start promotion'
+                finalize: 'Finalize'
+                cancel: 'Cancel event'
+                cancel_confirm_title: 'Cancel event'
+                cancel_confirm: 'Cancel %name%? A cancelled event cannot be edited or reopened.'
+                promote_hint: 'Promotion needs the Trust flyer in all three formats.'
+            flash:
+                plan: '%name% is now in planning.'
+                promote: '%name% is now in promotion.'
+                finalize: '%name% has been finalized.'
+                cancel: '%name% has been cancelled.'
+            error:
+                trust_flyer_missing: 'Upload the Trust flyer in Square, Post and Story before starting promotion.'
+                not_ended: 'The event can only be finalized after it ends.'
+                invalid_transition: 'That step is not available from the event''s current state.'
+                delete_not_draft: 'Only draft events can be deleted. Cancel the event instead.'
+                closed: 'This event is closed (finalized or cancelled) and can no longer be changed.'
+        asset:
+            title: 'Flyers'
+            subtitle: 'One file per format. Choosing a file uploads it right away.'
+            complete: 'complete'
+            upload: 'Upload'
+            replace: 'Replace'
+            remove: 'Remove'
+            remove_confirm_title: 'Remove flyer'
+            remove_confirm: 'Remove this file? This cannot be undone.'
+            kind:
+                EVENT_ASSET_KIND_TRUST: 'Trust flyer'
+                EVENT_ASSET_KIND_OFFICIAL: 'Official flyer'
+            format:
+                EVENT_ASSET_FORMAT_SQUARE: 'Square 1:1'
+                EVENT_ASSET_FORMAT_POST: 'Post 4:5'
+                EVENT_ASSET_FORMAT_STORY: 'Story 9:16'
+            flash:
+                uploaded: 'Flyer uploaded.'
+                removed: 'Flyer removed.'
+            error:
+                no_file: 'Choose a file to upload.'
+        staff_member:
+            role:
+                STAFF_ROLE_DOOR: 'Door'
+                STAFF_ROLE_FLOOR: 'Floor'
+                STAFF_ROLE_ATR: 'AtR (raver care)'
+                STAFF_ROLE_SECURITY: 'Security'
+                STAFF_ROLE_BAR: 'Bar'
+                STAFF_ROLE_PHOTO: 'Photographer'
+                STAFF_ROLE_VIDEO: 'Videographer'
+                STAFF_ROLE_OTHER: 'Other'
+        supplier:
+            category:
+                SUPPLIER_CATEGORY_SOUND: 'Sound'
+                SUPPLIER_CATEGORY_LIGHTS: 'Lights'
+                SUPPLIER_CATEGORY_SECURITY: 'Security'
+                SUPPLIER_CATEGORY_ATR_CONSUMABLES: 'AtR consumables'
+                SUPPLIER_CATEGORY_FOOD: 'Fruit & candy'
+                SUPPLIER_CATEGORY_OTHER: 'Other'

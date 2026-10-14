@@ -23,7 +23,9 @@
                                                           visible to anyone signed in.
         icon:         string,                              key into the icon map in
                                                           _nav_macros.html.twig. Current keys:
-                                                          'dashboard', 'users', 'shield', 'key'.
+                                                          'dashboard', 'users', 'shield', 'key',
+                                                          'calendar', 'musical-note', 'building-office',
+                                                          'identification', 'truck'.
       }
 
     Group schema:
@@ -66,6 +68,46 @@
                 route_prefix: 'backoffice_dashboard',
                 permission: 'PERMISSION_VIEW_BACKOFFICE',
                 icon: 'dashboard',
+            },
+        ],
+    },
+    {
+        label: 'app.backoffice.nav.production'|trans,
+        items: [
+            {
+                label: 'app.backoffice.nav.events'|trans,
+                route: 'production_event_list',
+                route_prefix: 'production_event',
+                permission: 'PERMISSION_MANAGE_EVENTS',
+                icon: 'calendar',
+            },
+            {
+                label: 'app.backoffice.nav.artists'|trans,
+                route: 'production_artist_list',
+                route_prefix: 'production_artist',
+                permission: 'PERMISSION_MANAGE_ARTISTS',
+                icon: 'musical-note',
+            },
+            {
+                label: 'app.backoffice.nav.venues'|trans,
+                route: 'production_venue_list',
+                route_prefix: 'production_venue',
+                permission: 'PERMISSION_MANAGE_VENUES',
+                icon: 'building-office',
+            },
+            {
+                label: 'app.backoffice.nav.staff'|trans,
+                route: 'production_staff_member_list',
+                route_prefix: 'production_staff_member',
+                permission: 'PERMISSION_MANAGE_STAFF_MEMBERS',
+                icon: 'identification',
+            },
+            {
+                label: 'app.backoffice.nav.suppliers'|trans,
+                route: 'production_supplier_list',
+                route_prefix: 'production_supplier',
+                permission: 'PERMISSION_MANAGE_SUPPLIERS',
+                icon: 'truck',
             },
         ],
     },

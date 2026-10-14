@@ -25,3 +25,8 @@ node_modules/
 # directory tracked, ignore its contents.
 /public/uploads/avatars/*
 !/public/uploads/avatars/.gitkeep
+# Production module uploads (flyers, artist logos).
+/public/uploads/event-assets/*
+!/public/uploads/event-assets/.gitkeep
+/public/uploads/artist-logos/*
+!/public/uploads/artist-logos/.gitkeep

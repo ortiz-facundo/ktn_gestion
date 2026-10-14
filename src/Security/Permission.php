@@ -12,6 +12,12 @@ final class Permission
     public const string PERMISSION_MANAGE_PERMISSIONS  = 'PERMISSION_MANAGE_PERMISSIONS';
     public const string PERMISSION_IMPERSONATE_USERS   = 'PERMISSION_IMPERSONATE_USERS';
 
+    public const string PERMISSION_MANAGE_EVENTS        = 'PERMISSION_MANAGE_EVENTS';
+    public const string PERMISSION_MANAGE_ARTISTS       = 'PERMISSION_MANAGE_ARTISTS';
+    public const string PERMISSION_MANAGE_VENUES        = 'PERMISSION_MANAGE_VENUES';
+    public const string PERMISSION_MANAGE_STAFF_MEMBERS = 'PERMISSION_MANAGE_STAFF_MEMBERS';
+    public const string PERMISSION_MANAGE_SUPPLIERS     = 'PERMISSION_MANAGE_SUPPLIERS';
+
     /**
      * Canonical permission catalog grouped by the module that owns them.
      * Group order is the rendering order. Adding a new permission: pick
@@ -42,6 +48,13 @@ final class Permission
             ],
             'backoffice' => [
                 self::PERMISSION_VIEW_BACKOFFICE,
+            ],
+            'production' => [
+                self::PERMISSION_MANAGE_EVENTS,
+                self::PERMISSION_MANAGE_ARTISTS,
+                self::PERMISSION_MANAGE_VENUES,
+                self::PERMISSION_MANAGE_STAFF_MEMBERS,
+                self::PERMISSION_MANAGE_SUPPLIERS,
             ],
         ];
     }

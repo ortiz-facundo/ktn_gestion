@@ -1,0 +1,9 @@
+# Production module — mensajes de validación (dominio validators), español.
+app:
+    production:
+        validators:
+            ends_after_start: 'El evento tiene que terminar después de empezar.'
+            instagram: 'Ingresa un usuario de Instagram válido (letras, números, puntos y guiones bajos).'
+            country: 'Usa un código de país ISO de dos letras, p. ej. AR.'
+            logo_type: 'El logo tiene que ser un archivo PNG, WEBP o SVG.'
+            flyer_type: 'Los flyers tienen que ser imágenes PNG, JPEG o WEBP.'

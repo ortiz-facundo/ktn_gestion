@@ -11,6 +11,12 @@ app:
             roles: 'Roles'
             permissions: 'Permisos'
             administration: 'Administración'
+            production: 'Producción'
+            events: 'Eventos'
+            artists: 'Artistas'
+            venues: 'Venues'
+            staff: 'Staff'
+            suppliers: 'Proveedores'
             close_menu: 'Cerrar menú'
             open_menu: 'Abrir menú'
         dashboard:
