@@ -118,6 +118,7 @@ mkdir -p "${DIST}"
 # the zip root in a controlled way.
 echo "==> Copying source tree (excluding dev/host artefacts)"
 rsync -a \
+    --exclude='/.*' \
     --exclude='/.git/' \
     --exclude='/.gitignore' \
     --exclude='/.editorconfig' \
@@ -166,6 +167,15 @@ rsync -a \
     --exclude='/README_DEPLOY.md' \
     --exclude='/.env.local.template' \
     --exclude='/scripts/' \
+    --exclude='/CLAUDE.md' \
+    --exclude='/HARNESS.md' \
+    --exclude='/docker-compose*.yml' \
+    --exclude='/docker-compose*.yaml' \
+    --exclude='/compose*.yml' \
+    --exclude='/compose*.yaml' \
+    --exclude='/td-test.sh' \
+    --exclude='/*.sh' \
+    --exclude='/phpunit.dist.xml' \
     "${PROJECT_ROOT}/" "${DIST}/"
 
 # Pull only the front-controller bits out of public/ and into the zip
@@ -215,15 +225,18 @@ PHP
 # base. The alias below redirects /build/ → public/build/ so application
 # code emits canonical URLs and Apache serves the physical files.
 #
-# Hardening layered on top of Symfony's stock rules:
+# Hardening layered on top of Symfony's stock rules. ORDER MATTERS: every
+# deny runs BEFORE the public aliases and the existing-file shortcut,
+# otherwise real files (/.env.local, /composer.json, /config/*.yaml) would be
+# served as-is and the denies would never run.
 #
-#   1. Block direct access to files with sensitive extensions
-#      (.env, .yaml, .twig, .md, etc.).
-#   2. Block direct access to any .php file other than index.php and
-#      deploy.php at the root.
-#   3. Block direct hits to /public/, /src/, /vendor/, /var/, /config/,
-#      /migrations/, /translations/, /templates/ in URLs (defence in
-#      depth — catches static YAML / Twig / .md files).
+#   0. Authorization header passthrough (env var only).
+#   1. Deny dotfiles, private directories, sensitive extensions and root
+#      project files.
+#   2. Deny every PHP-mapped file (.php, .php8, .phtml, .phar) other than
+#      index.php and deploy.php at the root.
+#   3. Alias public assets to public/ with [END].
+#   4. Serve remaining real files, else route to index.php.
 echo "==> Writing production-hardened top-level .htaccess"
 cat > "${DIST}/.htaccess" <<'HTACCESS'
 # Backoffice — production top-level .htaccess.
@@ -236,43 +249,36 @@ cat > "${DIST}/.htaccess" <<'HTACCESS'
 # The dist layout keeps public/build/, public/uploads/, and public/favicon.svg
 # intact and uses Apache rewrite aliases below to resolve their canonical URLs.
 
-Options -Indexes +FollowSymLinks +MultiViews
+Options -Indexes +FollowSymLinks -MultiViews
 RewriteEngine On
 DirectoryIndex index.php
 
-# 1. Alias /build/, /uploads/, and /favicon.svg to public/. The L flag stops
-#    processing here so these serve as static files without recursing
-#    into the front-controller rule below.
-RewriteRule ^build/(.*)$ public/build/$1 [L]
-RewriteRule ^uploads/(.*)$ public/uploads/$1 [L]
-RewriteRule ^favicon\.svg$ public/favicon.svg [L]
-RewriteRule ^sw\.js$ public/sw.js [L]
-RewriteRule ^skeleton-logo\.png$ public/skeleton-logo.png [L]
+# 0. Pass the Authorization header through to PHP (LSPHP/FastCGI drops it).
+#    Sets an env var only; it serves nothing, so it cannot bypass the denials.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-<IfModule mod_headers.c>
-    <Files "sw.js">
-        Header set Cache-Control "no-cache"
-    </Files>
-</IfModule>
+# 1. Deny private files BEFORE the aliases and the existing-file shortcut.
+#    ORDER MATTERS: rule 3 ends rewriting for any file that exists on disk,
+#    so a deny placed after it never runs for /.env.local, /composer.json,
+#    /config/*.yaml, ... (the bug this layout originally shipped with).
+#    a) Dotfiles/dot-dirs at any depth (.env*, .git, .htaccess, ...).
+#       /.well-known/ stays reachable for AutoSSL/ACME and OAuth discovery;
+#       dotfiles inside it stay denied.
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+#    b) Private directories (public/ too: it is only reachable via aliases).
+RewriteRule ^(src|vendor|var|config|migrations|translations|templates|tests|bin|public|scripts|docker|apache|assets|node_modules|resources|prototypes)(/|$) - [F,L,NC]
+#    c) Sensitive extensions at any depth.
+RewriteRule \.(env|json|lock|ya?ml|md|twig|dist|map|neon|xml|ini|log|sh|sql|sqlite[0-9]*|db|pem|key|crt|p12|bak|old|orig|swp|tmp|template|zip|tar|gz)$ - [F,L,NC]
+#    d) Root project files without a telling extension.
+RewriteRule ^(Dockerfile|Makefile|LICENSE|composer\.phar)$ - [F,L,NC]
 
-# 2. Real files served as-is. We deliberately do NOT match directories
-#    here — matching `-d` on the doc root would short-circuit rule 7
-#    and Apache would refuse to serve the directory listing (with
-#    `Options -Indexes` that's a 403, not the index.php we'd want).
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule ^ - [L]
-
-# 3. Block direct access to sensitive file extensions.
-RewriteCond %{REQUEST_URI} \.(env|env\.local|json|lock|yaml|yml|md|twig|dist|map|gitignore|sql|sqlite.*)$ [NC]
-RewriteRule ^ - [F,L]
-
-# 4. Block direct access to any .php file other than the front
-#    controller and the deploy installer. Each block that matches a
-#    given file grants it; the catch-all <FilesMatch> at the bottom
-#    denies everything else. Order matters: Apache's "last match
-#    wins" rule means the catch-all deny must come FIRST so the
-#    explicit grants can override it.
-<FilesMatch "\.php$">
+# 2. Only the root front controller and installer are executable entry
+#    points (incl. path-info like /x.phtml/y). cPanel maps .php, .php8 and
+#    .phtml to PHP, so all of them are denied; the catch-all deny comes FIRST
+#    so the explicit grants below override it (last match wins).
+RewriteRule ^(?!(?:index|deploy)\.php$).*\.(php[0-9]*|phtml|phar)(/|$) - [F,L,NC]
+<FilesMatch "\.(php[0-9]*|phtml|phar)$">
     Require all denied
 </FilesMatch>
 <Files "index.php">
@@ -282,12 +288,33 @@ RewriteRule ^ - [F,L]
     Require all granted
 </Files>
 
-# 5. Block direct hits to private directories by URL pattern. Defence
-#    in depth — the FilesMatch above already blocks .php inside these
-#    directories, but explicit denials also catch static YAML / Twig /
-#    .md files served from there. /bin/ is intentionally NOT in this
-#    list because the deploy installer lives there.
-RewriteRule ^(src|vendor|var|config|migrations|translations|templates)(/|$) - [F,L]
+# 3. Alias public assets to their physical files under public/. END stops
+#    further per-directory passes, so the alias target is served while a
+#    direct /public/... request stays denied by rule 1b.
+RewriteRule ^build/(.*)$          public/build/$1 [END]
+RewriteRule ^uploads/(.*)$        public/uploads/$1 [END]
+RewriteRule ^favicon\.svg$        public/favicon.svg [END]
+RewriteRule ^sw\.js$              public/sw.js [END]
+RewriteRule ^skeleton\-logo\.png$ public/skeleton-logo.png [END]
+
+<IfModule mod_headers.c>
+    <Files "sw.js">
+        Header set Cache-Control "no-cache"
+    </Files>
+</IfModule>
+
+# Uploaded SVGs are served same-origin: neutralise any embedded script so a
+# malicious logo cannot run in the backoffice origin (stored XSS). A CSP on
+# the SVG document itself does not affect <img src="...svg"> rendering.
+<IfModule mod_headers.c>
+    <FilesMatch "\.svgz?$">
+        Header set Content-Security-Policy "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox"
+    </FilesMatch>
+</IfModule>
+
+# 4. Remaining real files (index.php, deploy.php) served as-is.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
 
 # 6. Hardening headers.
 <IfModule mod_headers.c>
@@ -299,7 +326,7 @@ RewriteRule ^(src|vendor|var|config|migrations|translations|templates)(/|$) - [F
 </IfModule>
 
 # 7. Front controller fallback for everything else. Note: directories
-#    (not matched by rule 2's `-f` check) hit this rule, get rewritten
+#    (not matched by rule 4's `-f` check) hit this rule, get rewritten
 #    to /index.php, which Apache then resolves — combined with
 #    DirectoryIndex, requests for / and /admin/ etc. land on the
 #    front controller.
